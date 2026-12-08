@@ -1,0 +1,39 @@
+dff1b8fe561a29807cace9e62a3b2d5c1a5fc7cc
+ M README.md
+ M run
+?? variations/NBody-Metal-Barnes-Hut/App/AppDelegate.mm
+?? variations/NBody-Metal-Barnes-Hut/BENCHMARKS.md
+?? variations/NBody-Metal-Barnes-Hut/Benchmarks/baseline.csv
+?? variations/NBody-Metal-Barnes-Hut/Benchmarks/compute.csv
+?? variations/NBody-Metal-Barnes-Hut/Benchmarks/environment.txt
+?? variations/NBody-Metal-Barnes-Hut/Benchmarks/final-check.csv
+?? variations/NBody-Metal-Barnes-Hut/Benchmarks/packed.csv
+?? variations/NBody-Metal-Barnes-Hut/Benchmarks/parallel-root.csv
+?? variations/NBody-Metal-Barnes-Hut/Benchmarks/run.py
+?? variations/NBody-Metal-Barnes-Hut/Benchmarks/viewer.csv
+?? variations/NBody-Metal-Barnes-Hut/Benchmarks/viewer.py
+?? variations/NBody-Metal-Barnes-Hut/ENGINEERING-EVIDENCE.md
+?? variations/NBody-Metal-Barnes-Hut/PROGRESS.md
+?? variations/NBody-Metal-Barnes-Hut/README.md
+?? variations/NBody-Metal-Barnes-Hut/Shaders/nbody.metal
+?? variations/NBody-Metal-Barnes-Hut/Shaders/points.metal
+?? variations/NBody-Metal-Barnes-Hut/Source/ChoreographyTiming.hpp
+?? variations/NBody-Metal-Barnes-Hut/Source/ForceConfig.hpp
+?? variations/NBody-Metal-Barnes-Hut/Source/InstrumentAnalysis.hpp
+?? variations/NBody-Metal-Barnes-Hut/Source/InstrumentAnalysis.mm
+?? variations/NBody-Metal-Barnes-Hut/Source/LaunchPrompt.hpp
+?? variations/NBody-Metal-Barnes-Hut/Source/MusicAnalysis.hpp
+?? variations/NBody-Metal-Barnes-Hut/Source/MusicAnalysis.mm
+?? variations/NBody-Metal-Barnes-Hut/Source/Octree.cpp
+?? variations/NBody-Metal-Barnes-Hut/Source/Octree.hpp
+?? variations/NBody-Metal-Barnes-Hut/Source/Renderer.hpp
+?? variations/NBody-Metal-Barnes-Hut/Source/Renderer.mm
+?? variations/NBody-Metal-Barnes-Hut/Source/Sim.cpp
+?? variations/NBody-Metal-Barnes-Hut/Source/Sim.hpp
+?? variations/NBody-Metal-Barnes-Hut/Tests/cpu.cpp
+?? variations/NBody-Metal-Barnes-Hut/Tests/gpu.mm
+?? variations/NBody-Metal-Barnes-Hut/Tests/run.sh
+?? variations/NBody-Metal-Barnes-Hut/Tools/separate_instruments.py
+?? variations/NBody-Metal-Barnes-Hut/Tools/setup_instruments.sh
+?? variations/NBody-Metal-Barnes-Hut/build.sh
+?? variations/NBody-Metal-Barnes-Hut/main.mm

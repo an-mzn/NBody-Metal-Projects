@@ -19,6 +19,7 @@ Usage: ./run <number>
  10  Volume Choreography
  11  Track-Fit Choreography
  12  Shape Choreography
+ 13  GPU-Accelerated Barnes-Hut
 
 Press S in a running viewer to return to simulation setup.
 EOF
@@ -42,6 +43,7 @@ case "$1" in
   10) project="variations/NBody-Metal-Volume-Choreography" ;;
   11) project="variations/NBody-Metal-Track-Fit-Choreography" ;;
   12) project="variations/NBody-Metal-Shape-Choreography" ;;
+  13) project="variations/NBody-Metal-Barnes-Hut" ;;
   -h|--help) usage; exit 0 ;;
   *) echo "Unknown variation: $1" >&2; usage >&2; exit 2 ;;
 esac

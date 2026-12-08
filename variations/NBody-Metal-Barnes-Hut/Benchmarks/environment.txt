@@ -1,0 +1,11 @@
+Compute and viewer sweeps performed 2026-12-08 (Europe/London)
+Machine: Mac17,13 MacBook Pro, Apple M5 Pro, 20 GPU cores, 64 GiB unified memory
+macOS: 27.2.1 (26B8132)
+Xcode: 27.2 (27B52)
+Metal support: Metal 4
+Metal compiler: 32023.922 (metalfe-32023.922.4), air64-apple-darwin27.2.0
+Metal device reported max buffer length: 41,747,087,360 bytes
+Metal device reported max threadgroup memory: 32,768 bytes
+Power: AC attached
+Display configuration: built-in 3024×1986 Retina and external display at 60 Hz
+Console pipeline: C++ compiled with -O3; Metal defaults with fast rsqrt

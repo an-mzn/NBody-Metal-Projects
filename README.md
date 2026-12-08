@@ -13,7 +13,7 @@ I built these experiments to understand how GPU compute, memory movement, and re
 - Console variants warm up the GPU, time 300 simulation steps, and report average, median (p50), and p95 frame times and derived FPS.
 - Different initial conditions explore a basic particle cloud, a two-arm spiral, rotating clusters, and a volume-filled sphere.
 
-The code contains a benchmark harness, but the repository does not include a recorded benchmark report or a controlled comparison between kernels. Performance depends on the Mac and GPU used; no specific speedup is claimed here.
+Variation 13 includes [recorded compute, accuracy and viewer benchmarks](variations/NBody-Metal-Barnes-Hut/BENCHMARKS.md) comparing exact tiled forces, the stratified baseline, and two Barnes-Hut implementations.
 
 ## Project variants
 
@@ -31,17 +31,17 @@ The code contains a benchmark harness, but the repository does not include a rec
 | [`variations/NBody-Metal-Galaxy-Arms-Music-Deco/`](variations/NBody-Metal-Galaxy-Arms-Music-Deco/) | Music-reactive Galaxy Arms; built-in saxophone detection alternates gravity strength for imported audio. |
 | [`variations/NBody-Metal-Music-Choreography/`](variations/NBody-Metal-Music-Choreography/) | Variation 8: music-driven layer twists, attack ripples, shallow depth and camera parallax. |
 | [`variations/NBody-Metal-Sphere-Choreography/`](variations/NBody-Metal-Sphere-Choreography/) | Variation 9: sphere-started 3D N-body simulation with rotationally symmetric initialization. |
-
 | [`variations/NBody-Metal-Volume-Choreography/`](variations/NBody-Metal-Volume-Choreography/) | Variation 10: volume-filled motion with independently oriented orbits and three-axis music deformation. |
 | [`variations/NBody-Metal-Track-Fit-Choreography/`](variations/NBody-Metal-Track-Fit-Choreography/) | Variation 11: movement follows the strongest separated part in each passage, with smooth lead changes and quieter accompaniment. |
 | [`variations/NBody-Metal-Shape-Choreography/`](variations/NBody-Metal-Shape-Choreography/) | Variation 12: five selectable starting shapes; visible motion comes from gravity and velocities, with the music modulating gravitational attraction. |
+| [`variations/NBody-Metal-Barnes-Hut/`](variations/NBody-Metal-Barnes-Hut/) | Variation 13: selectable exact, stratified and 3D Barnes-Hut forces with GPU-native and hybrid octree builds. |
 
 Each folder is a standalone experiment with its own build script and source copies. Some implementation code is duplicated across variants.
 The `-Color` folders are copies of the three original variations with visual-only palette changes.
 
 ## Build and run
 
-From the repository root, launch a viewer with `./run <number>`. Run `./run --help` to see the numbered variation list.
+From the repository root, launch a viewer with `./run <number>`. Run `./run --help` to see the numbered variation list. Launch Barnes-Hut with `./run 13`.
 
 Requirements: macOS, Xcode Command Line Tools with the Metal compiler, and an Apple GPU that supports Metal. The windowed variants also require the macOS Cocoa and MetalKit frameworks. These build scripts use `xcrun` and `clang++` directly; there is no Xcode project or cross-platform build.
 
@@ -61,8 +61,8 @@ The other folders that include an `App/` directory follow the same build and lau
 Music variations can show tracks placed in the repository root `tracks/` folder.
 That folder is ignored by Git; keep individual audio files there and they will
 remain local. The setup dropdown lists the three configured tracks. To add or
-remove a listed track, edit the `trackNames` list in the five music-enabled
-variations’ `Source/LaunchPrompt.hpp` files. Supported formats are MP3, M4A,
+remove a listed track, edit the `trackNames` list in the relevant music-enabled
+variation’s `Source/LaunchPrompt.hpp` files. Supported formats are MP3, M4A,
 WAV, AIFF, CAF, AAC, and FLAC. Choose **Choose your own…** to use a file outside
 that folder. Volume and Track-Fit Choreography separate and analyse the full track on first
 use, then caches its results under `~/Library/Caches/NBody/Instruments`.
@@ -71,11 +71,11 @@ use, then caches its results under `~/Library/Caches/NBody/Instruments`.
 
 The numbered viewers share these controls: **Space** pauses or resumes,
 **R** restarts, **Control-Command-F** toggles full screen, and **C** resets
-the camera. Across variations 1–12, **1** starts a slow automatic camera tour
+the camera. Across variations 1–13, **1** starts a slow automatic camera tour
 from that same reset view, including its default zoom and tilt. Drag with the left
 mouse button to rotate the view, right-drag to pan, and scroll to zoom; double-
 click to reset the camera. Manual camera input stops the automatic movement.
-Variations 8–11 also support **Option-R** to record the window with audio.
+Variations 8–13 also support **Option-R** to record the window with audio.
 
 ## Implementation outline
 
