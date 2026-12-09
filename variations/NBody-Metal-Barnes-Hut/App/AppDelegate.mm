@@ -888,6 +888,8 @@ struct PresentationStats {
   NSWindow *previousWindow = self.window;
   MTKView *previousView = self.view;
   ViewDelegate *previousDelegate = self.delegate;
+  previousDelegate.paused = YES;
+  [previousDelegate.player pause];
   [previousWindow orderOut:nil];
 
   uint32_t particleCount = self.delegate.N;

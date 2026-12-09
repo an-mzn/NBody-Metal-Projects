@@ -10,9 +10,9 @@ struct SimInit {
 };
 
 enum class StartingShape : uint32_t {
-    DoubleTorus, TrefoilKnot, SpiralVortex, FoldedRibbon, TwoClusters
+    DoubleTorus, TrefoilKnot, SpiralVortex, FoldedRibbon, TwoClusters, Sphere
 };
-constexpr uint32_t startingShapeCount = 5;
+constexpr uint32_t startingShapeCount = 6;
 inline const char* startingShapeName(StartingShape shape) {
     switch (shape) {
         case StartingShape::DoubleTorus: return "Double Torus";
@@ -20,6 +20,7 @@ inline const char* startingShapeName(StartingShape shape) {
         case StartingShape::SpiralVortex: return "Spiral Vortex";
         case StartingShape::FoldedRibbon: return "Folded Ribbon";
         case StartingShape::TwoClusters: return "Two Clusters";
+        case StartingShape::Sphere: return "Sphere";
     }
     return "Double Torus";
 }

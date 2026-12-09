@@ -122,7 +122,7 @@ int main(int argc, const char** argv) {
             puts("");
             return 0;
         } catch (const std::exception& e) {
-            fprintf(stderr, "%s\nUsage: ./NBody [count [mode [theta [leaf [depth [samples [shape 0–4 [repetitions [seed]]]]]]]]]\n", e.what());
+            fprintf(stderr, "%s\nUsage: ./NBody [count [mode [theta [leaf [depth [samples [shape 0–5 [repetitions [seed]]]]]]]]]\n", e.what());
             return 1;
         }
     }

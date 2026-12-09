@@ -25,6 +25,7 @@ The setup dialog includes force algorithm, theta, sample budget and presets. **O
 | Spiral Vortex | Four rising spiral arms |
 | Folded Ribbon | Lengthwise flow through a broad half-twist |
 | Two Clusters | Two spinning clouds in a shared orbit |
+| Sphere | Variation 9’s filled sphere with solid-body rotation |
 
 Space pauses or resumes, **R** restores the deterministic initial state, and **S** returns to setup to change mode or shape. Drag to rotate, right-drag to pan, scroll to zoom, double-click or press **C** to reset, and press **1** for the camera tour. **Control-Command-F** toggles full screen. **Command-O** opens audio and **Option-R** controls recording. The viewer starts paused.
 

@@ -13,6 +13,32 @@ float length(Vec3 a) { return std::sqrt(a.x*a.x+a.y*a.y+a.z*a.z); }
 Vec3 normalized(Vec3 a) { return a*(1.0f/std::max(length(a), 1e-6f)); }
 Vec3 cross(Vec3 a, Vec3 b) { return {a.y*b.z-a.z*b.y, a.z*b.x-a.x*b.z, a.x*b.y-a.y*b.x}; }
 
+// Variation 9 uses evenly spaced rings at its original 30,000-particle count
+// and a seeded, uniform-volume sphere at other counts.
+Vec3 spherePosition(uint32_t i, uint32_t count, std::mt19937& rng,
+                    std::uniform_real_distribution<float>& uniform) {
+    constexpr float sphereRadius = 1.35f;
+    constexpr float twoPi = 6.28318530718f;
+    constexpr uint32_t shells = 10, bands = 25, pointsPerRing = 120;
+    float zDirection, azimuth, radius;
+    if (count == shells * bands * pointsPerRing) {
+        const uint32_t ring = i / pointsPerRing;
+        const uint32_t shell = ring / bands;
+        const uint32_t latitude = ring % bands;
+        const float ringOffset = (ring % 2 == 0) ? 0.0f : 0.5f;
+        radius = sphereRadius * std::cbrt((shell + 0.5f) / shells);
+        zDirection = 1.0f - 2.0f * (latitude + 0.5f) / bands;
+        azimuth = twoPi * (i % pointsPerRing + ringOffset) / pointsPerRing;
+    } else {
+        zDirection = 2.0f * uniform(rng) - 1.0f;
+        azimuth = twoPi * uniform(rng);
+        radius = sphereRadius * std::cbrt(uniform(rng));
+    }
+    const float planar = std::sqrt(std::max(0.0f, 1.0f - zDirection*zDirection));
+    return {radius*planar*std::cos(azimuth), radius*planar*std::sin(azimuth),
+            radius*zDirection};
+}
+
 // Parametric paths give each shape a supporting initial direction of flow.
 Vec3 path(StartingShape shape, float t, uint32_t component, float width) {
     switch (shape) {
@@ -48,7 +74,11 @@ SimInit makeInit(uint32_t N, uint32_t seed, StartingShape shape) {
     std::uniform_real_distribution<float> uniform(0.0f, 1.0f);
     for (uint32_t i = 0; i < N; ++i) {
         Vec3 position, velocity;
-        if (shape == StartingShape::TwoClusters) {
+        if (shape == StartingShape::Sphere) {
+            position = spherePosition(i, N, rng, uniform);
+            constexpr float spin = 0.22f;
+            velocity = {-spin*position.y, spin*position.x, 0};
+        } else if (shape == StartingShape::TwoClusters) {
             const float sign = i%2 == 0 ? -1.0f : 1.0f;
             const float azimuth = 2*pi*uniform(rng), height = 2*uniform(rng)-1;
             const float planar = std::sqrt(std::max(0.0f, 1-height*height));
